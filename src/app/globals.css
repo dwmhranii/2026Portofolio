@@ -1,0 +1,304 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Properties ─────────────────────────────── */
+:root {
+  --font-syne: "Syne", sans-serif;
+  --font-space-mono: "Space Mono", monospace;
+
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: #8a6e2a;
+  --gold-glow: rgba(201, 168, 76, 0.15);
+  --gold-border: rgba(201, 168, 76, 0.2);
+
+  --dark: #080a0f;
+  --dark-2: #0e1117;
+  --dark-3: #141820;
+  --dark-card: rgba(20, 24, 32, 0.9);
+
+  --text: #e8e6e0;
+  --text-muted: #9a9690;
+
+  --accent-blue: #4fc3f7;
+}
+
+/* ── Base ───────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--dark);
+  color: var(--text);
+  font-family: var(--font-syne);
+  overflow-x: hidden;
+}
+
+/* ── Noise Texture ──────────────────────────────────── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Gold Shimmer Bar ───────────────────────────────── */
+.gold-shimmer-bar {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    var(--gold-light),
+    var(--gold),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Gradient Text ──────────────────────────────────── */
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--gold-light) 0%,
+    var(--gold) 35%,
+    #ffffff 55%,
+    var(--gold) 75%,
+    var(--gold-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  animation: textShimmer 5s linear infinite;
+}
+
+@keyframes textShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Clip-path Buttons ──────────────────────────────── */
+.btn-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+/* ── Scan Line Effect ───────────────────────────────── */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 168, 76, 0.08),
+    transparent
+  );
+  animation: scanLine 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanLine {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+/* ── Float Tags ─────────────────────────────────────── */
+.float-tag {
+  font-family: var(--font-space-mono);
+  font-size: 0.65rem;
+  color: rgba(201, 168, 76, 0.22);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ── Star Field ─────────────────────────────────────── */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+/* ── Scroll Indicator ───────────────────────────────── */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.scroll-indicator {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* ── Typing cursor ──────────────────────────────────── */
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blinkCursor 1s step-end infinite;
+}
+
+/* ── Utility ────────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Aurora Orbs (Hero bg) ──────────────────────────── */
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: auroraFloat var(--af-d, 12s) ease-in-out infinite alternate;
+}
+
+@keyframes auroraFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -20px) scale(1.05); }
+  66%  { transform: translate(-20px, 15px) scale(0.97); }
+  100% { transform: translate(15px, -30px) scale(1.03); }
+}
+
+/* ── Glitch Effect ──────────────────────────────────── */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  background: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.glitch::before {
+  background-image: linear-gradient(135deg, #e8c97a 0%, #c9a84c 100%);
+  animation: glitch1 4s steps(1) infinite;
+  clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+}
+.glitch::after {
+  background-image: linear-gradient(135deg, #4fc3f7 0%, #a78bfa 100%);
+  animation: glitch2 4s steps(1) infinite;
+  clip-path: polygon(0 60%, 100% 60%, 100% 75%, 0 75%);
+}
+@keyframes glitch1 {
+  0%, 90%, 100% { transform: none; opacity: 0; }
+  92%  { transform: translate(-3px, 1px); opacity: 0.6; }
+  94%  { transform: translate(3px, -1px); opacity: 0.4; }
+  96%  { transform: translate(-2px, 0); opacity: 0.5; }
+}
+@keyframes glitch2 {
+  0%, 91%, 100% { transform: none; opacity: 0; }
+  93%  { transform: translate(4px, -2px); opacity: 0.5; }
+  95%  { transform: translate(-3px, 1px); opacity: 0.3; }
+  97%  { transform: translate(2px, 0); opacity: 0.4; }
+}
+
+/* ── Rotating ring ──────────────────────────────────── */
+@keyframes spinRing {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes spinRingRev {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+.spin-ring  { animation: spinRing    var(--sr-d, 18s) linear infinite; }
+.spin-rev   { animation: spinRingRev var(--sr-d, 24s) linear infinite; }
+
+/* ── Particle dots ──────────────────────────────────── */
+@keyframes particleDrift {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.7; }
+  50%  { opacity: 1; }
+  100% { transform: translateY(-60px) translateX(var(--px, 20px)) scale(0); opacity: 0; }
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particleDrift var(--pd, 3s) var(--pdel, 0s) ease-out infinite;
+}
+
+/* ── Code rain strip ────────────────────────────────── */
+@keyframes codeRain {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+.code-strip {
+  position: absolute;
+  font-family: var(--font-space-mono);
+  font-size: 0.65rem;
+  color: rgba(201, 168, 76, 0.12);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.2em;
+  animation: codeRain var(--cr-d, 8s) var(--cr-del, 0s) linear infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Hero layout helper ─────────────────────────────── */
+.hero-asymmetric {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  align-items: center;
+  gap: 3rem;
+  min-height: 100vh;
+  padding: 6rem 3rem 4rem 2rem;
+  width: 100%;
+}
+@media (max-width: 1100px) {
+  .hero-asymmetric {
+    padding: 6rem 2rem 4rem 1.5rem;
+    gap: 2rem;
+  }
+}
+@media (max-width: 900px) {
+  .hero-asymmetric {
+    grid-template-columns: 1fr;
+    text-align: left;
+    padding: 7rem 1.5rem 4rem 1.5rem;
+  }
+  .hero-right { display: none; }
+}
+
+/* ── Modal animations ───────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
