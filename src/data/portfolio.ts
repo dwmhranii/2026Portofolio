@@ -181,7 +181,7 @@ export const projects: Project[] = [
     type: "internship",
     domains: ["web"],
     featured: true,
-    year: "2025",
+    year: "2026",
     highlight: "Custom CMS for ISP Website",
     sourceAccess: "private",
     media: {
