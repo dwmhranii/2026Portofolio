@@ -61,8 +61,19 @@ function RingVisual() {
 
       {/* Center card */}
       <div style={{ position:"absolute", width:"36%", height:"36%", background:"rgba(14,17,23,0.97)", border:"0.5px solid rgba(201,168,76,0.35)", borderRadius:"4px", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:"6px", clipPath:"polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))" }}>
-        <span style={{ fontSize:"1.8rem", lineHeight:1 }}>👩‍💻</span>
-        <span style={{ fontFamily:"var(--font-space-mono)", fontSize:"0.6rem", color:"var(--gold)", letterSpacing:"0.15em", textTransform:"uppercase" }}>DMP</span>
+        {/* <span style={{ fontSize:"1.8rem", lineHeight:1 }}>👩‍💻</span>
+        <span style={{ fontFamily:"var(--font-space-mono)", fontSize:"0.6rem", color:"var(--gold)", letterSpacing:"0.15em", textTransform:"uppercase" }}>DMP</span> */}
+
+        <img
+            src="/images/profile.png"
+            alt="Dwi Maharani Purwati"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              borderRadius: "3px",
+            }}
+        />
       </div>
 
       {/* Floating tech chips */}
