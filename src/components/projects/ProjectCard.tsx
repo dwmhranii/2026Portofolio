@@ -214,6 +214,7 @@ export function ProjectCard({ project, featured = false, onOpen }: ProjectCardPr
 
       {/* ── Show More button — always rendered ── */}
       <button
+        suppressHydrationWarning
         onClick={() => onOpen(project)}
         style={{
           display:"inline-flex", alignItems:"center", gap:"7px",

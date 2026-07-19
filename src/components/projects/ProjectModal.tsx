@@ -154,7 +154,7 @@ function MediaItem({ item, accent, galleryIdx, setGalleryIdx }: {
         {images.length > 1 && (
           <div style={{ display:"flex", gap:"8px", flexWrap:"wrap" }}>
             {images.map((img, i) => (
-              <button key={i} onClick={() => setGalleryIdx(i)} style={{ width:"64px", height:"48px", borderRadius:"3px", overflow:"hidden", border:`0.5px solid ${i === galleryIdx ? accent : "var(--gold-border)"}`, cursor:"pointer", padding:0, background:"none" }}>
+              <button suppressHydrationWarning key={i} onClick={() => setGalleryIdx(i)} style={{ width:"64px", height:"48px", borderRadius:"3px", overflow:"hidden", border:`0.5px solid ${i === galleryIdx ? accent : "var(--gold-border)"}`, cursor:"pointer", padding:0, background:"none" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img.src} alt={img.alt} style={{ width:"100%", height:"100%", objectFit:"cover", opacity: i === galleryIdx ? 1 : 0.4 }} />
               </button>
@@ -261,6 +261,7 @@ function MediaPanel({ media, accent }: { media: ProjectMedia; accent: string }) 
             const isActive = i === activeTab;
             return (
               <button
+                suppressHydrationWarning
                 key={i}
                 onClick={() => { setActiveTab(i); setGalleryIdx(0); }}
                 style={{
@@ -420,6 +421,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
             <button
+              suppressHydrationWarning
               onClick={onClose}
               aria-label="Tutup"
               style={{ width:"36px", height:"36px", border:"0.5px solid var(--gold-border)", borderRadius:"3px", background:"transparent", color:"var(--text-muted)", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, transition:"all 0.2s ease" }}
@@ -527,6 +529,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {" "}to close
           </span>
           <button
+            suppressHydrationWarning
             onClick={onClose}
             style={{ fontFamily:"var(--font-space-mono)", fontSize:"0.68rem", letterSpacing:"0.1em", textTransform:"uppercase", padding:"8px 20px", border:`0.5px solid ${accent}40`, borderRadius:"3px", color:accent, background:`${accent}08`, cursor:"pointer", transition:"all 0.2s ease" }}
             onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background=`${accent}18`; }}

@@ -58,11 +58,22 @@ const SOCIALS = [
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
+  const [contactPurpose, setContactPurpose] = useState<"project" | "hire">("project");
 
   const handleSend = () => {
-    const subject = encodeURIComponent("Portfolio Contact — " + form.name);
-    const body = encodeURIComponent("Name: " + form.name + "\nEmail: " + form.email + "\n\n" + form.message);
-    window.open("mailto:" + profile.email + "?subject=" + subject + "&body=" + body, "_blank");
+    if (contactPurpose === "project") {
+      // Send via WhatsApp
+      const formattedPhone = "6285704404348"; // 085704404348 formatted for WhatsApp
+      const text = encodeURIComponent(
+        `Halo Kak Dwi Maharani,\n\nSaya ${form.name} (${form.email})\n\nPesan:\n${form.message}`
+      );
+      window.open(`https://wa.me/${formattedPhone}?text=${text}`, "_blank");
+    } else {
+      // Send via Email (mailto)
+      const subject = encodeURIComponent("Portfolio Contact (Hire) — " + form.name);
+      const body = encodeURIComponent("Name: " + form.name + "\nEmail: " + form.email + "\n\n" + form.message);
+      window.open("mailto:" + profile.email + "?subject=" + subject + "&body=" + body, "_blank");
+    }
     setSent(true);
     setTimeout(() => setSent(false), 4000);
   };
@@ -180,27 +191,65 @@ export function Contact() {
           {/* Top shimmer */}
           <div style={{ position:"absolute", top:0, left:"20%", right:"20%", height:"1px", background:"linear-gradient(90deg,transparent,var(--gold),transparent)", opacity:.5 }} />
 
-          <h3 style={{ fontFamily:"var(--font-syne)", fontWeight:700, fontSize:"1rem", color:"var(--text)", marginBottom:"22px" }}>
+          <h3 style={{ fontFamily:"var(--font-syne)", fontWeight:700, fontSize:"1rem", color:"var(--text)", marginBottom:"16px" }}>
             Kirim Pesan
           </h3>
+
+          {/* Intuitive purpose toggle selector */}
+          <div
+            className="flex p-0.5 rounded-[4px] mb-6"
+            style={{
+              background: "rgba(8,10,15,0.7)",
+              border: "0.5px solid var(--gold-border)",
+              width: "fit-content",
+            }}
+          >
+            <button
+              suppressHydrationWarning
+              onClick={() => setContactPurpose("project")}
+              className="font-mono text-[0.6rem] tracking-[0.08em] uppercase px-4 py-2 rounded-[3px] transition-all duration-300"
+              style={{
+                background: contactPurpose === "project" ? "rgba(201,168,76,0.12)" : "transparent",
+                border: contactPurpose === "project" ? "0.5px solid rgba(201,168,76,0.4)" : "0.5px solid transparent",
+                color: contactPurpose === "project" ? "var(--gold)" : "var(--text-muted)",
+                cursor: "pointer",
+              }}
+            >
+              💬 Tanya Project
+            </button>
+            <button
+              suppressHydrationWarning
+              onClick={() => setContactPurpose("hire")}
+              className="font-mono text-[0.6rem] tracking-[0.08em] uppercase px-4 py-2 rounded-[3px] transition-all duration-300"
+              style={{
+                background: contactPurpose === "hire" ? "rgba(201,168,76,0.12)" : "transparent",
+                border: contactPurpose === "hire" ? "0.5px solid rgba(201,168,76,0.4)" : "0.5px solid transparent",
+                color: contactPurpose === "hire" ? "var(--gold)" : "var(--text-muted)",
+                cursor: "pointer",
+              }}
+            >
+              💼 Hire Me
+            </button>
+          </div>
 
           <div style={{ display:"flex", flexDirection:"column", gap:"16px" }}>
             {/* Name */}
             <div>
               <label style={{ fontFamily:"var(--font-space-mono)", fontSize:"0.62rem", letterSpacing:"0.14em", textTransform:"uppercase", color:"var(--gold)", display:"block", marginBottom:"8px" }}>Nama</label>
-              <input type="text" placeholder="Nama lengkapmu" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} style={inputBase} onFocus={focusStyle} onBlur={blurStyle} />
+              <input suppressHydrationWarning type="text" placeholder="Nama lengkapmu" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} style={inputBase} onFocus={focusStyle} onBlur={blurStyle} />
             </div>
 
             {/* Email */}
             <div>
               <label style={{ fontFamily:"var(--font-space-mono)", fontSize:"0.62rem", letterSpacing:"0.14em", textTransform:"uppercase", color:"var(--gold)", display:"block", marginBottom:"8px" }}>Email</label>
-              <input type="email" placeholder="email@kamu.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} style={inputBase} onFocus={focusStyle} onBlur={blurStyle} />
+              <input suppressHydrationWarning type="email" placeholder="email@kamu.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} style={inputBase} onFocus={focusStyle} onBlur={blurStyle} />
             </div>
 
             {/* Message */}
             <div>
               <label style={{ fontFamily:"var(--font-space-mono)", fontSize:"0.62rem", letterSpacing:"0.14em", textTransform:"uppercase", color:"var(--gold)", display:"block", marginBottom:"8px" }}>Pesan</label>
               <textarea
+                suppressHydrationWarning
                 rows={5}
                 placeholder="Ceritakan proyekmu atau posisi yang ingin didiskusikan..."
                 value={form.message}
@@ -213,6 +262,7 @@ export function Contact() {
 
             {/* Submit */}
             <button
+              suppressHydrationWarning
               onClick={handleSend}
               disabled={!form.name || !form.email || !form.message}
               style={{
@@ -242,7 +292,9 @@ export function Contact() {
                 (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
               }}
             >
-              {sent ? "✓ Membuka email client..." : "Kirim Pesan →"}
+              {sent
+                ? (contactPurpose === "project" ? "✓ Membuka WhatsApp..." : "✓ Membuka Email...")
+                : (contactPurpose === "project" ? "Kirim via WhatsApp 💬" : "Kirim via Email ✉️")}
             </button>
           </div>
         </div>

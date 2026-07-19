@@ -34,6 +34,7 @@ export function HeroCTA({ onScrollToProjects }: HeroCTAProps) {
 
       {/* Secondary — Gold outline */}
       <button
+        suppressHydrationWarning
         onClick={onScrollToProjects}
         className="inline-flex items-center gap-2 px-7 py-3.5
           border border-[var(--gold)] text-[var(--gold)]
@@ -47,6 +48,7 @@ export function HeroCTA({ onScrollToProjects }: HeroCTAProps) {
 
       {/* Tertiary — Download CV */}
       <button
+        suppressHydrationWarning
         onClick={handleDownloadCV}
         className="inline-flex items-center gap-2 px-6 py-3.5
           text-[var(--text-muted)] font-mono text-[0.72rem] tracking-[0.12em] uppercase

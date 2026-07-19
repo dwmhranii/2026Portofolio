@@ -192,6 +192,7 @@ export function Projects() {
             const isActive = activeTab === tab.value;
             return (
               <button
+                suppressHydrationWarning
                 key={tab.value}
                 data-tab={tab.value}
                 role="tab"
@@ -341,6 +342,7 @@ export function Projects() {
               <div className="flex justify-center mt-8">
                 {!showAll ? (
                   <button
+                    suppressHydrationWarning
                     ref={expandBtnRef}
                     onClick={handleShowMore}
                     className="group inline-flex items-center gap-3 px-6 py-3 rounded-[3px] transition-all duration-300"
@@ -391,6 +393,7 @@ export function Projects() {
                   </button>
                 ) : (
                   <button
+                    suppressHydrationWarning
                     onClick={handleShowLess}
                     className="inline-flex items-center gap-3 px-6 py-3 rounded-[3px] transition-all duration-300"
                     style={{

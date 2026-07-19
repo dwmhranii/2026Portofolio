@@ -82,7 +82,7 @@ export function Education() {
       </div>
 
       {/* ── Education cards ── */}
-      <div data-reveal className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-16">
+      <div data-reveal className="flex flex-col gap-6 mb-16 max-w-[850px] mx-auto w-full">
         {EDUCATION.map((edu, i) => {
           const isExpanded = expanded === i;
           return (

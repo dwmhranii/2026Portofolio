@@ -66,6 +66,7 @@ export function ExperienceCard({ exp, index, isLast }: ExperienceCardProps) {
       >
         {/* Card header — clickable */}
         <button
+          suppressHydrationWarning
           className="w-full text-left p-5 flex items-start justify-between gap-4 group"
           onClick={() => setExpanded((p) => !p)}
           aria-expanded={expanded}

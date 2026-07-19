@@ -15,6 +15,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -139,18 +140,81 @@ export function Navbar() {
 
         {/* Mobile menu icon */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2"
+          suppressHydrationWarning
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className="md:hidden flex flex-col gap-1.5 p-2 focus:outline-none"
           aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
         >
-          {[0, 1, 2].map((i) => (
-            <span
-              key={i}
-              className="block w-5 h-px bg-[var(--gold)]"
-              style={{ opacity: i === 1 ? 0.5 : 1 }}
-            />
-          ))}
+          {[0, 1, 2].map((i) => {
+            let transform = "none";
+            let opacity = i === 1 && mobileMenuOpen ? 0 : i === 1 ? 0.5 : 1;
+            if (mobileMenuOpen) {
+              if (i === 0) transform = "translateY(7px) rotate(45deg)";
+              if (i === 2) transform = "translateY(-7px) rotate(-45deg)";
+            }
+            return (
+              <span
+                key={i}
+                className="block w-5 h-px bg-[var(--gold)] transition-all duration-300"
+                style={{
+                  opacity,
+                  transform,
+                  transformOrigin: "center",
+                }}
+              />
+            );
+          })}
         </button>
       </nav>
+
+      {/* Mobile menu drawer */}
+      {mobileMenuOpen && (
+        <div
+          className="md:hidden flex flex-col px-6 py-6 gap-4 border-t border-[var(--gold-border)]"
+          style={{
+            background: "rgba(8,10,15,0.96)",
+            backdropFilter: "blur(16px)",
+            animation: "fadeIn 0.25s ease both",
+          }}
+        >
+          <ul className="flex flex-col gap-5" role="list">
+            {NAV_LINKS.map(({ label, href }) => {
+              const id = href.slice(1);
+              const isActive = activeSection === id;
+              return (
+                <li key={href}>
+                  <a
+                    href={href}
+                    onClick={(e) => {
+                      handleNav(e, href);
+                      setMobileMenuOpen(false);
+                    }}
+                    className="font-mono text-[0.8rem] tracking-[0.12em] uppercase transition-colors duration-300 block"
+                    style={{
+                      color: isActive ? "var(--gold)" : "var(--text-muted)",
+                    }}
+                  >
+                    {label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          {/* CTA in mobile menu */}
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center justify-center gap-2 mt-2
+              px-4 py-3 font-mono text-[0.7rem] tracking-[0.1em] uppercase
+              border border-[var(--gold-border)] text-[var(--gold)]
+              rounded-[3px] transition-all duration-300
+              hover:bg-[var(--gold-glow)]"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold)]" />
+            Hire Me
+          </a>
+        </div>
+      )}
     </header>
   );
 }

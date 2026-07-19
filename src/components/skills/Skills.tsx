@@ -46,6 +46,7 @@ export function Skills() {
           const isActive = active === f.value;
           return (
             <button
+              suppressHydrationWarning
               key={f.value}
               role="tab"
               aria-selected={isActive}

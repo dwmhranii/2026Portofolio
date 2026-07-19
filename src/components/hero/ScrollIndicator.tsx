@@ -12,6 +12,7 @@ export function ScrollIndicator({ targetId = "skills" }: ScrollIndicatorProps) {
 
   return (
     <button
+      suppressHydrationWarning
       onClick={handleClick}
       aria-label="Scroll ke bawah"
       className="absolute bottom-10 left-1/2 -translate-x-1/2

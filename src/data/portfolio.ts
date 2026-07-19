@@ -43,14 +43,17 @@ export type Skill = {
 export const skills: Skill[] = [
   { name: "Golang", sub: "GoFiber · GORM", icon: "🐹", category: "backend" },
   { name: "Node.js", sub: "Express.js", icon: "🟢", category: "backend" },
-  { name: "PHP", sub: "YII2 Framework", icon: "🐘", category: "backend" },
+  { name: "PHP", sub: "Yii2 · Laravel", icon: "🐘", category: "backend" },
+  { name: "Laravel", sub: "PHP Framework", icon: "🟧", category: "backend" },
+  { name: "Yii2", sub: "PHP Framework", icon: "⚡", category: "backend" },
   { name: "Google Cloud", sub: "GCP · DevOps", icon: "☁️", category: "cloud" },
   { name: "Alibaba Cloud", sub: "ACA Certified", icon: "🔶", category: "cloud" },
   { name: "Machine Learning", sub: "SVM · AI Systems", icon: "🧠", category: "ai" },
   { name: "Data Science", sub: "Analytics · Python", icon: "📊", category: "ai" },
   { name: "IoT Systems", sub: "Real-time · Sensors", icon: "📡", category: "ai" },
   { name: "React.js", sub: "Tailwind CSS", icon: "⚛️", category: "frontend" },
-  { name: "PostgreSQL", sub: "MySQL · Firebase", icon: "🗄️", category: "database" },
+  { name: "PostgreSQL", sub: "Firebase", icon: "🗄️", category: "database" },
+  { name: "MySQL", sub: "Relational DB", icon: "🐬", category: "database" },
   { name: "JavaScript", sub: "HTML · CSS", icon: "✨", category: "frontend" },
   { name: "Python", sub: "ML · Data Science", icon: "🐍", category: "ai" },
 ];
@@ -67,7 +70,21 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    period: "Nov 2025 — Present",
+    period: "Jul 2026 — Present",
+    role: "Junior Programmer",
+    company: "PT Datanode Naralogi Siberkarya",
+    location: "Kabupaten Madiun",
+    type: "full-time",
+    tags: ["Web Development", "PRD", "Website Analysis", "System Migration"],
+    highlights: [
+      "Mengelola dan memelihara berbagai website produksi agar berjalan dengan optimal.",
+      "Menyusun Product Requirement Document (PRD) untuk spesifikasi dan alur proyek.",
+      "Melakukan analisis website mendalam untuk peningkatan performa dan keandalan.",
+      "Melakukan migrasi sistem website lama ke stack teknologi terbaru yang lebih modern."
+    ],
+  },
+  {
+    period: "Nov 2025 — May 2026",
     role: "IT Staff",
     company: "PT. Fibermedia Linktel Akses Indonesia",
     location: "Kabupaten Malang",
@@ -367,6 +384,14 @@ export const certifications = [
     badge: "Training",
     // ↓ Ganti dengan link Google Drive sertifikat Python kamu
     driveUrl: "https://drive.google.com/file/d/GANTI_DENGAN_ID_FILE_PYTHON/view",
+  },
+  {
+    year: 2024,
+    title: "Sertifikasi Kompetensi Junior Web Developer",
+    issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
+    badge: "BNSP Certified",
+    // ↓ Ganti dengan link Google Drive sertifikat BNSP kamu
+    driveUrl: "https://drive.google.com/file/d/GANTI_DENGAN_ID_FILE_BNSP/view",
   },
   {
     year: 2024,
